@@ -483,3 +483,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Internal / hidden notes and business analysis — never commit to the public repo
+/.internal/
