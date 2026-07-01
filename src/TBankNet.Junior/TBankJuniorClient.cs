@@ -293,7 +293,9 @@ public sealed class TBankJuniorClient
         {
             var preview = CreateBodyPreview(responseBody);
             throw new TBankJuniorProtocolException(
-                $"T-Bank {method} {relativePath} response body was not valid JSON for the expected model. HTTP {(int)statusCode} ({statusCode}). Response preview: {preview}",
+                $"T-Bank {method} {relativePath} response body was not valid JSON for the expected model. HTTP {(int)statusCode} ({statusCode}). " +
+                "If the response looks valid, this SDK version's model may be out of date — please report it: https://github.com/ai-iskuzhin/TBankNet.Junior/issues/new. " +
+                $"Response preview: {preview}",
                 statusCode,
                 requestId,
                 preview,
