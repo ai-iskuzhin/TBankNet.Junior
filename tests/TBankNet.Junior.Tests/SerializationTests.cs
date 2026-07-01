@@ -97,6 +97,26 @@ public sealed class SerializationTests
         Assert.DoesNotContain("externalId", json);   // null пропускается
     }
 
+    [Theory]
+    [InlineData("""{ "cards": null }""")]
+    [InlineData("{}")]
+    public void SchoolCards_null_or_missing_list_normalizes_to_empty(string json)
+    {
+        var response = JsonSerializer.Deserialize<TBankJuniorSchoolCardsResponse>(json, Options);
+
+        Assert.NotNull(response!.Cards);      // не null — безопасно для foreach/.Count
+        Assert.Empty(response.Cards);
+    }
+
+    [Fact]
+    public void Schools_null_list_normalizes_to_empty()
+    {
+        var response = JsonSerializer.Deserialize<TBankJuniorSchoolsResponse>("""{ "schools": null }""", Options);
+
+        Assert.NotNull(response!.Schools);
+        Assert.Empty(response.Schools);
+    }
+
     [Fact]
     public void CreateSchools_response_deserializes_ids()
     {
