@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <Version>0.1.0</Version>
+    <Authors>TBankNet.Junior contributors</Authors>
+    <Product>TBankNet.Junior</Product>
+    <Copyright>Copyright © TBankNet.Junior contributors</Copyright>
+    <PackageProjectUrl>https://github.com/ai-iskuzhin/TBankNet.Junior</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ai-iskuzhin/TBankNet.Junior</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>tbank;tinkoff;junior;school-cards;gost;mtls;openapi</PackageTags>
+    <PackageReleaseNotes>See https://github.com/ai-iskuzhin/TBankNet.Junior/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+</Project>
