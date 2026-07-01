@@ -5,7 +5,7 @@
     </td>
     <td valign="middle">
       <h1>TBankNet.Junior</h1>
-      <p>Неофициальный .NET SDK для методов <a href="https://developer.tbank.ru/docs/api/get-api-v-3-school-cards">T-API T-Bank «Джуниор»</a> (школьные карты): список карт и управление школами.</p>
+      <p>Неофициальный .NET SDK для <a href="https://developer.tbank.ru/docs/api/get-api-v-3-school-cards">T-API T-Bank «Джуниор»</a> (школьные карты): список карт и управление школами.</p>
       <p>
         <a href="https://github.com/ai-iskuzhin/TBankNet.Junior/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ai-iskuzhin/TBankNet.Junior?style=flat-square" alt="License" /></a>
         <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/targets-netstandard2.0%20%7C%20net8.0%20%7C%20net10.0-512BD4?logo=dotnet&amp;style=flat-square" alt="Targets" /></a>

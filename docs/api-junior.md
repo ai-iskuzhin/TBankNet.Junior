@@ -63,8 +63,8 @@
 
 Клиент: `CreateSchoolsAsync`.
 
-**Тело:** `{ "schools": [ { ... } ] }` (≤ 100). Точная схема элемента в документации не детализирована;
-`TBankJuniorSchoolToCreate` выводит поля из модели школы (`form`, `type`, `number`, `name`, `city`, `externalId`).
+**Тело:** `{ "schools": [ { ... } ] }` (≤ 100). Поля элемента: `form`, `type`, `number`, `name`, `city`,
+`externalId` (модель школы без `id`, `created`, `updated`) — соответствует `TBankJuniorSchoolToCreate`.
 
 **Ответ `200`:** `{ "schools": [ { "id": 1 } ] }` — ID созданных школ.
 

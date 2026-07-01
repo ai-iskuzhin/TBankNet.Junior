@@ -4,9 +4,8 @@ namespace TBankNet.Junior;
 /// Данные школы для создания.
 /// </summary>
 /// <remarks>
-/// Точная схема тела создания в документации приведена как <c>{ ... }</c>; поля выведены из модели
-/// школы в ответе (<see cref="TBankJuniorSchool"/>) без <c>id</c>, <c>created</c> и <c>updated</c>.
-/// Уточните состав полей в актуальной документации при необходимости.
+/// Поля: <c>form</c>, <c>type</c>, <c>number</c>, <c>name</c>, <c>city</c>, <c>externalId</c> —
+/// модель школы (<see cref="TBankJuniorSchool"/>) без <c>id</c>, <c>created</c> и <c>updated</c>.
 /// </remarks>
 public sealed record TBankJuniorSchoolToCreate
 {
