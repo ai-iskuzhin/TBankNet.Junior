@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-07-11
+
+### Added
+
+- `TBankJuniorEnvironment.Sandbox` — targets the T-API sandbox
+  (`https://business.tbank.ru/openapi/sandbox/secured/`), which authenticates with
+  only the `TBankSandboxToken` bearer token and needs no GOST mTLS certificate.
+  Handy for verifying an integration end to end before wiring up certificates.
+- `Pan` and `Hpan` properties on `TBankJuniorSchoolCard`, carrying the card number
+  and its hash returned by the school-cards method. Both are treated as sensitive
+  and redacted from diagnostic error-body previews.
+
 ## [1.0.1] - 2026-07-01
 
 ### Fixed
