@@ -31,7 +31,9 @@ public sealed class SerializationTests
               "parentFirstName": "Петр",
               "parentMiddleName": "Петрович",
               "parentPhone": "+79998880000",
-              "externalId": "external"
+              "externalId": "external",
+              "pan": "4444444444446666",
+              "hpan": "07b38fdf1dd1dc4b16b90cc0ab4260d0c41676d5176b10515d1ca53388f3c512"
             }
           ]
         }
@@ -45,6 +47,8 @@ public sealed class SerializationTests
         Assert.Equal("2016-10-15", card.ChildBirthDate);
         Assert.Equal("Иван", card.ChildFirstName);
         Assert.Equal("+79998880000", card.ParentPhone);
+        Assert.Equal("4444444444446666", card.Pan);
+        Assert.Equal("07b38fdf1dd1dc4b16b90cc0ab4260d0c41676d5176b10515d1ca53388f3c512", card.Hpan);
         Assert.Equal(new DateTimeOffset(2024, 9, 18, 10, 0, 0, TimeSpan.Zero), card.Date);
     }
 

@@ -4,5 +4,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/TBankNet.Junior.Tests/TBankNet.Junior.Tests.csproj" />
+    <Project Path="tests/TBankNet.Junior.IntegrationTests/TBankNet.Junior.IntegrationTests.csproj" />
   </Folder>
 </Solution>

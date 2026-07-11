@@ -67,6 +67,7 @@ public sealed class TBankJuniorClientOptions
         return Environment switch
         {
             TBankJuniorEnvironment.Production => new Uri("https://gost-openapi.tbank.ru/"),
+            TBankJuniorEnvironment.Sandbox => new Uri("https://business.tbank.ru/openapi/sandbox/secured/"),
             _ => throw new InvalidOperationException($"Unsupported Junior environment: {Environment}.")
         };
     }

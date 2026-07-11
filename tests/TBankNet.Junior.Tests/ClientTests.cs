@@ -11,6 +11,25 @@ public sealed class ClientTests
     }
 
     [Fact]
+    public async Task Sandbox_environment_targets_secured_sandbox_host()
+    {
+        var handler = new StubHttpMessageHandler(HttpStatusCode.OK, """{ "schools": [] }""");
+        var options = new TBankJuniorClientOptions
+        {
+            ApiToken = "TBankSandboxToken",
+            Environment = TBankJuniorEnvironment.Sandbox,
+        };
+        var client = new TBankJuniorClient(new HttpClient(handler), options);
+
+        await client.GetSchoolsAsync();
+
+        Assert.Equal(
+            "https://business.tbank.ru/openapi/sandbox/secured/api/v3/sc/partner/schools",
+            handler.LastRequest!.RequestUri!.AbsoluteUri);
+        Assert.Equal("TBankSandboxToken", handler.LastRequest.Headers.Authorization!.Parameter);
+    }
+
+    [Fact]
     public async Task GetSchoolCards_builds_query_and_sends_bearer_auth()
     {
         var handler = new StubHttpMessageHandler(HttpStatusCode.OK, """{ "cards": [] }""");
@@ -86,6 +105,26 @@ public sealed class ClientTests
         await Assert.ThrowsAsync<TBankJuniorValidationException>(() => client.GetSchoolCardsAsync(
             from: new DateTimeOffset(2024, 2, 2, 0, 0, 0, TimeSpan.Zero),
             to: new DateTimeOffset(2024, 2, 1, 0, 0, 0, TimeSpan.Zero)));
+    }
+
+    [Fact]
+    public async Task Protocol_error_preview_redacts_pan_and_hpan()
+    {
+        // Валидный 2xx, но тело не разбирается в модель (cards — не массив) → протокольная ошибка с превью.
+        const string body = """
+        { "cards": "boom", "pan": "4444444444446666", "hpan": "07b38fdf1dd1dc4b16b90cc0ab4260d0c41676d5176b10515d1ca53388f3c512" }
+        """;
+        var handler = new StubHttpMessageHandler(HttpStatusCode.OK, body);
+        var client = CreateClient(handler);
+
+        var exception = await Assert.ThrowsAsync<TBankJuniorProtocolException>(() => client.GetSchoolCardsAsync(
+            from: new DateTimeOffset(2024, 2, 1, 0, 0, 0, TimeSpan.Zero),
+            to: new DateTimeOffset(2024, 2, 2, 0, 0, 0, TimeSpan.Zero)));
+
+        Assert.NotNull(exception.ResponseBodyPreview);
+        Assert.DoesNotContain("4444444444446666", exception.ResponseBodyPreview);
+        Assert.DoesNotContain("07b38fdf1dd1dc4b16b90cc0ab4260d0c41676d5176b10515d1ca53388f3c512", exception.ResponseBodyPreview);
+        Assert.Contains("***REDACTED***", exception.ResponseBodyPreview);
     }
 
     [Fact]

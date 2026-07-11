@@ -78,4 +78,21 @@ public sealed record TBankJuniorSchoolCard
     /// Идентификатор в системе партнёра.
     /// </summary>
     public string? ExternalId { get; init; }
+
+    /// <summary>
+    /// Номер карты (PAN).
+    /// </summary>
+    /// <remarks>
+    /// ⚠️ Чувствительные данные держателя карты — скрываются в диагностических фрагментах ошибок SDK.
+    /// </remarks>
+    public string? Pan { get; init; }
+
+    /// <summary>
+    /// Хэш номера карты (hashed PAN).
+    /// </summary>
+    /// <remarks>
+    /// Необратимый хэш PAN, пригоден как стабильный идентификатор карты для сверки.
+    /// Скрывается в диагностических фрагментах ошибок SDK.
+    /// </remarks>
+    public string? Hpan { get; init; }
 }

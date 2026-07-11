@@ -339,10 +339,11 @@ public sealed class TBankJuniorClient
 
     private static string RedactSensitiveFields(string value)
     {
-        // Скрываем персональные данные детей и родителей из диагностических фрагментов.
+        // Скрываем персональные данные детей и родителей, а также данные карты (PAN/hashed PAN)
+        // из диагностических фрагментов.
         return Regex.Replace(
             value,
-            "(\"(?:childFirstName|childLastName|childMiddleName|childBirthDate|parentFirstName|parentLastName|parentMiddleName|parentPhone)\"\\s*:\\s*\")([^\"]*)(\")",
+            "(\"(?:childFirstName|childLastName|childMiddleName|childBirthDate|parentFirstName|parentLastName|parentMiddleName|parentPhone|pan|hpan)\"\\s*:\\s*\")([^\"]*)(\")",
             "$1***REDACTED***$3",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     }
